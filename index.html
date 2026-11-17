@@ -90,6 +90,30 @@ input[type=text]:focus,button:focus-visible,summary:focus-visible,a:focus-visibl
 a.btn{text-decoration:none;display:inline-block;text-align:center}a.btn:hover,a.btn:focus{background:#0a4a2e}
 @media (max-width:560px){.videobox{flex-direction:column;align-items:stretch}}
 .note.plan{border-left-color:var(--gold);background:#fffbea;margin:0 0 18px}.note.plan h2{font-size:1.1rem;margin:0 0 6px}.note.plan p{margin:0 0 8px}
+.note.plan h3{font-size:1rem;margin:12px 0 4px}.note.plan ul{margin:0 0 10px;padding-left:1.3rem}.note.plan li{margin:0 0 6px}.note.plan p:last-child{margin-bottom:0}
+.note.inactive{border-left-color:#8a8a8a;background:#fafafa}.note.inactive p{margin:0 0 10px}.note.inactive h3{margin:14px 0 10px}.note.inactive h3:focus{outline:none}
+.tag.inrep{display:none;background:var(--forest);color:#fff}.res.picked .tag.inrep{display:inline-block}.res.picked{border-color:var(--forest);box-shadow:inset 4px 0 0 var(--forest)}
+.pick{margin:12px 0 0;display:flex;align-items:center;gap:8px}.pick input{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--forest);flex:none}
+.pick label{display:inline;margin:0;cursor:pointer}.pick input:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+html{scroll-padding-bottom:110px}
+.reportbar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:#fff;border:2px solid var(--forest);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 16px;box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+.reportbar[hidden]{display:none}.reportbar p{margin:0;font-family:Montserrat,sans-serif;font-weight:600;font-size:.95rem;color:var(--forest)}
+.reportbar-btns{display:flex;flex-wrap:wrap;gap:8px}
+body.report-mode main>*:not(#reportView){display:none!important}body.report-mode .foot{display:none}
+.rpt{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;margin:20px 0}
+.rpt-tools{margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.rpt-eyebrow{font-family:Montserrat,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin:0 0 4px;font-weight:600}
+.rpt-head h2{font-size:1.5rem;margin:0 0 12px}.rpt-head h2:focus{outline:none}.rpt-head{border-bottom:3px solid var(--gold);padding-bottom:12px;margin-bottom:6px}
+.rpt dl{margin:0}.rpt-facts div,.rpt-details div{display:grid;grid-template-columns:11.5rem 1fr;gap:4px 12px;padding:3px 0}
+.rpt dt{font-family:Montserrat,sans-serif;font-weight:600;font-size:.85rem;color:var(--gray)}.rpt dd{margin:0;overflow-wrap:anywhere}
+.rpt-item{border-bottom:1px solid var(--line);padding:16px 0;break-inside:avoid}
+.rpt-item h3{font-size:1.15rem;margin:0 0 8px}.rpt-item h4{font-family:Montserrat,sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray);margin:14px 0 4px}
+.rpt-result{margin:0}.rpt-lbl{font-family:Montserrat,sans-serif;font-weight:600;font-size:.95rem;margin-right:4px}
+.rpt-item .checks{margin-top:6px}
+.rpt-foot{padding-top:14px;font-size:.92rem}.rpt-foot p{margin:0 0 14px}
+.rpt-sign{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:Montserrat,sans-serif;font-size:.9rem}.rpt-sign>span{display:flex;align-items:flex-end;gap:8px;flex:1 1 auto}
+.rule{display:inline-block;border-bottom:1px solid #333;min-width:16rem;height:1.2rem;flex:1}.rule.short{min-width:8rem;flex:0 0 8rem}.rule.long{min-width:16rem}
+@media (max-width:560px){.rpt{padding:14px}.rpt-facts div,.rpt-details div{grid-template-columns:1fr;gap:0}.reportbar-btns{width:100%}}
 .note{background:#fff;border:1px solid var(--line);border-left:5px solid var(--sage);border-radius:6px;padding:12px 16px;margin:18px 0;font-size:.95rem}
 details>summary{cursor:pointer;font-family:Montserrat,sans-serif;font-weight:600;padding:6px 0}
 table{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0}
@@ -102,7 +126,8 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
 .foot a:focus-visible{outline-color:#f1dca8}
 @media (max-width:640px){.clist{column-count:1}}
 @media (max-width:560px){.row{flex-direction:column}.btn{width:100%}.res>summary{flex-wrap:wrap}.badge{white-space:normal}}
-@media print{.top,.card,.noprint,#more,.skip,.foot,.asof .x{display:none}.res{break-inside:avoid}.res .body{display:block}details.res:not([open])>.body{display:block}body{background:#fff}}
+@media print{.top,.card,.noprint,#more,.skip,.foot,.asof .x{display:none!important}.res{break-inside:avoid}.res .body{display:block}details.res:not([open])>.body{display:block}body{background:#fff;font-size:11pt}
+.rpt{border:0;padding:0;margin:0}.wrap{max-width:none;padding:0}.checks li,.badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:.6in}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 </style>
@@ -113,12 +138,17 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
   <div class="wrap">
     <p class="eyebrow">For participating colleges</p>
     <h1>Fresh Success Eligibility Lookup</h1>
-    <p class="lede">Pick your college, then type the name of a program or course. You do not need the official title. The tool finds the closest matches and shows whether each one is Fresh Success eligible, and why.</p>
+    <p class="lede">Pick your college, then type the name of a program or course. You do not need the official title. The tool finds the closest matches and shows whether each one is Fresh Success eligible, and why. You can print a report of the records you select.</p>
   </div>
 </header>
 
 <main id="main" class="wrap">
   <noscript><p class="alert">This tool needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  <section id="reportView" class="rpt" aria-labelledby="rvh" hidden>
+    <p class="rpt-tools noprint"><button type="button" class="btn" id="printReport">Print report</button> <button type="button" class="btn secondary" id="backToLookup">Back to the lookup</button></p>
+    <div id="reportBody"></div>
+  </section>
+
   <aside class="note videobox noprint" id="videoBox" aria-labelledby="vb">
     <div>
       <h2 id="vb">Watch the how-to video</h2>
@@ -130,9 +160,15 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
   <div id="loadError" class="alert" hidden></div>
 
   <aside class="note plan" id="planFirst" aria-labelledby="pf">
-    <h2 id="pf">Start with the student&rsquo;s education plan</h2>
-    <p>Always check the student&rsquo;s approved education plan first, and keep it in front of you while you use this tool. The plan must be for an eligible program, and the courses the student is taking must be in the plan. This tool checks codes only. It cannot tell whether a program or course is in a student&rsquo;s plan.</p>
-    <p><strong>If a student&rsquo;s goals have changed:</strong> a student who is taking courses outside their plan and is changing their goals should meet with a counselor to revise the plan. Check eligibility again once the plan is updated.</p>
+    <h2 id="pf">Check the student&rsquo;s plan or goals</h2>
+    <p>This tool checks COCI system codes only. It cannot see a student&rsquo;s education plan, educational objectives, or their career goals. A student must be enrolled in at least one Fresh Success-permissible course. <strong>Best practice:</strong> refer to the student&rsquo;s education plan, or if they do not have an education plan on file, refer to the educational objectives and career goals the student specified when enrolling in Fresh Success.</p>
+    <h3 id="pfm">When the student&rsquo;s goals or education plan matter</h3>
+    <ul aria-labelledby="pfm">
+      <li><strong>Declared CTE major:</strong> any course &ldquo;required, a prerequisite, a recommended preparatory course, or an elective&rdquo; for that program is permissible (Fresh Success Handbook, Part IV, p. 21).</li>
+      <li><strong>General education and prerequisite courses without a permissible TOP code</strong> can be counted when they are on the student&rsquo;s locked, current education plan or degree audit (Handbook, Part IV, p. 22).</li>
+      <li><strong>Changed major:</strong> take care. The plan may list courses from the earlier major that are no longer required (Handbook, Part IV, p. 22). If a student is taking courses outside their plan because their goals have changed, ask them to meet with a counselor to revise the plan.</li>
+    </ul>
+    <p>If you have any concerns, check with the Foundation for California Community Colleges (FCCC).</p>
   </aside>
 
   <section class="card" aria-labelledby="s1">
@@ -173,21 +209,29 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
     <div id="weak" class="alert warn" hidden></div>
     <div id="cards"></div>
     <p><button type="button" class="btn secondary" id="more" hidden>Show more matches</button></p>
-    <aside class="note" id="handbookNote" hidden>
-      <h3>A result of &ldquo;Not eligible&rdquo; is not always the final word</h3>
-      <p>This lookup checks the state&rsquo;s curriculum inventory codes only. The Fresh Success Handbook (Part IV, pp. 21&ndash;22) also lists other permissible courses, for example courses that are required, a prerequisite, recommended or an elective in a student&rsquo;s declared CTE program, approved customized courses of study, and career-oriented counseling and basic skills courses that this tool could not identify from the codes. (Courses with TOP codes 4930, 4931 and 4932 are recognized automatically, and basic skills courses are flagged for review.) If a course does not pass here but you think it may qualify through one of those routes, confirm with the Foundation for California Community Colleges.</p>
-    </aside>
-    <p class="noprint"><button type="button" class="btn secondary" onclick="window.print()">Print these results</button></p>
+    <div class="note inactive" id="inactiveBox" hidden>
+      <p id="inactiveMsg"></p>
+      <p><button type="button" class="btn secondary" id="inactiveBtn" aria-expanded="false" aria-controls="inactiveWrap">Show inactive and draft matches</button></p>
+      <div id="inactiveWrap" hidden>
+        <h3 id="inactiveH" tabindex="-1">Inactive and draft records (not eligible)</h3>
+        <div id="inactiveCards"></div>
+      </div>
+    </div>
   </section>
 
   <section class="card" aria-labelledby="how">
     <h2 id="how">How eligibility is decided</h2>
     <details>
-      <summary>Always check the education plan first</summary>
-      <p>The student&rsquo;s approved education plan comes first. The plan must be for an eligible program, and the courses the student is taking must be in the plan. This tool checks codes only, so it cannot account for the plan.</p>
-      <p><strong>Example:</strong> a student has an education plan for a certificate in Automotive Technology, which is an eligible program. The student takes a Culinary Arts course. The course may show &ldquo;Eligible&rdquo; in this tool, but it is not eligible for this student, because it is not in the student&rsquo;s approved plan.</p>
-      <p><strong>If a student&rsquo;s goals have changed:</strong> a student who is taking a course outside their plan and is changing their goals should meet with a counselor to revise the plan. Check eligibility again once the plan is updated.</p>
-      <p class="small">The Fresh Success Handbook (Part IV, pp. 21&ndash;22) says a locked and current education plan or degree audit should be attached to the student file, and to take care when a student has changed their major, because classes from the earlier major may no longer be required. If you have any concerns, check with the Foundation for California Community Colleges.</p>
+      <summary>When the student&rsquo;s goals or education plan matter</summary>
+      <p>This tool checks COCI system codes only. It cannot see a student&rsquo;s education plan, educational objectives, or career goals. A student must be enrolled in at least one Fresh Success-permissible course (Fresh Success Handbook, Part IV, p. 21).</p>
+      <ul>
+        <li><strong>Declared CTE major:</strong> any course &ldquo;required, a prerequisite, a recommended preparatory course, or an elective&rdquo; for that program is permissible (Handbook, Part IV, p. 21).</li>
+        <li><strong>General education and prerequisite courses without a permissible TOP code</strong> can be counted when they are on the student&rsquo;s locked, current education plan or degree audit (Handbook, Part IV, p. 22).</li>
+        <li><strong>Changed major:</strong> take care. The plan may list courses from the earlier major that are no longer required (Handbook, Part IV, p. 22). If a student is taking courses outside their plan because their goals have changed, ask them to meet with a counselor to revise the plan.</li>
+        <li><strong>Customized courses of study</strong> approved by a college&rsquo;s chief instruction officer are also permissible (Handbook, Part IV, p. 22). This tool cannot identify them.</li>
+      </ul>
+      <p><strong>Example:</strong> a student with a declared Automotive Technology major takes an English composition course. The course has no permissible TOP code, so this tool shows &ldquo;Not eligible.&rdquo; It can still be counted if it is required on the student&rsquo;s locked, current education plan.</p>
+      <p class="small">If you have any concerns, check with the Foundation for California Community Colleges (FCCC).</p>
     </details>
     <details>
       <summary>Programs</summary>
@@ -196,7 +240,7 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
         <thead><tr><th scope="col">What the tool checks</th><th scope="col">Eligible when</th></tr></thead>
         <tbody>
           <tr><th scope="row">TOP code</th><td>The TOP code has an asterisk (*). An asterisk marks a career technical education (CTE) program.</td></tr>
-          <tr><th scope="row">Status</th><td>Programs with a status of Inactive or Draft are not eligible. The tool shows the status only when a program is Inactive or Draft.</td></tr>
+          <tr><th scope="row">Status</th><td>Programs with a status of Inactive or Draft are not eligible. The tool leaves them out of the results unless you choose &ldquo;Show inactive and draft matches.&rdquo;</td></tr>
         </tbody>
       </table>
     </details>
@@ -206,9 +250,9 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
         <caption class="sr">Course eligibility rules</caption>
         <thead><tr><th scope="col">What the tool checks</th><th scope="col">Eligible when</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Status</th><td>Courses with a status of Inactive or Draft are not eligible. The tool shows the status only when a course is Inactive or Draft.</td></tr>
+          <tr><th scope="row">Status</th><td>Courses with a status of Inactive or Draft are not eligible. The tool leaves them out of the results unless you choose &ldquo;Show inactive and draft matches.&rdquo;</td></tr>
           <tr><th scope="row">TOP code</th><td>The TOP code has an asterisk (*), which marks a CTE course.</td></tr>
-          <tr><th scope="row">SAM priority code</th><td>A, B or C: occupational, passes. D (Possibly Occupational): shows a caution because the course may or may not be eligible; with an asterisk in the TOP code it is likely eligible. E (Non-occupational): not eligible.</td></tr>
+          <tr><th scope="row">SAM priority code</th><td>Not used to decide eligibility. A course with an asterisk in its TOP code is eligible whatever its SAM code (A to E). The SAM code is listed in the record details for reference.</td></tr>
           <tr><th scope="row">Noncredit category</th><td>Applies to noncredit courses only. Eligible categories: A (English as a Second Language), C (Elementary and Secondary Basic Skills), I (Short-term Vocational) and J (Workforce Preparation). Not eligible: B (Citizenship for Immigrants), D (Health and Safety), E (Courses for Persons with Substantial Disabilities), F (Parenting), G (Home Economics), H (Courses for Older Adults). Credit courses are not judged on this item.</td></tr>
         </tbody>
       </table>
@@ -216,17 +260,21 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
         <caption class="sr">Counseling, basic skills and work experience courses</caption>
         <thead><tr><th scope="col">Counseling, basic skills and work experience</th><th scope="col">How the tool handles it</th></tr></thead>
         <tbody>
-          <tr><th scope="row">TOP codes 4930, 4931 and 4932</th><td>The Fresh Success Handbook (Part IV, pp. 21&ndash;22) names these as permissible. A course with one of these TOP codes and a status other than Inactive or Draft shows &ldquo;Eligible with caveat&rdquo; (blue), and the CTE asterisk, SAM and noncredit category checks do not apply. Programs with these TOP codes also pass the TOP code check and show &ldquo;Eligible with caveat.&rdquo;</td></tr>
+          <tr><th scope="row">TOP codes 4930, 4931 and 4932</th><td>The Fresh Success Handbook (Part IV, pp. 21&ndash;22) names these as permissible. A course with one of these TOP codes and a status other than Inactive or Draft shows &ldquo;Eligible with caveat&rdquo; (blue), and the CTE asterisk and noncredit category checks do not apply. Programs with these TOP codes also pass the TOP code check and show &ldquo;Eligible with caveat.&rdquo;</td></tr>
           <tr><th scope="row">Basic skills review</th><td>If a course does not meet the CTE rules but COCI lists it as a basic skills course (CB08 = B), as one or more levels below transfer (CB21 = A to H), or as credit and not degree-applicable (CB04 = C), the tool shows &ldquo;Likely eligible &ndash; review caution&rdquo; instead of &ldquo;Not eligible.&rdquo; This never applies to a course with a status of Inactive or Draft.</td></tr>
         </tbody>
       </table>
-      <p class="small">For these courses, the course is eligible only if it is part of the student&rsquo;s approved education plan and/or meets the student&rsquo;s career goals or E&amp;T educational objectives. If you have any concerns, check with the Foundation for California Community Colleges.</p>
+      <p class="small">These courses count when the course is designed to help the student achieve their career goals or educational objectives. Check the student&rsquo;s education plan and/or the goals they specified when enrolling in Fresh Success. If you have any concerns, check with the FCCC.</p>
       <p class="small">Every other course must pass every check. If a code is missing or not recognized, the tool says &ldquo;Cannot determine&rdquo; instead of guessing.</p>
+    </details>
+    <details>
+      <summary>Printing a report for your files</summary>
+      <p>Open a result and select &ldquo;Add to report.&rdquo; You can add programs and courses from more than one search. Then choose &ldquo;View and print report.&rdquo; The report lists only the records you selected, with your college name, the result and reasons for each record, the date of the data, and the date and time the report was created.</p>
     </details>
     <details>
       <summary>Where the code names come from</summary>
       <p class="small">Code names are from the California Community Colleges Chancellor&rsquo;s Office Data Element Dictionary:
-        <a href="https://webdata.cccco.edu/ded/cb/cb09.pdf">CB09 Student Accountability Model (SAM) Priority Code</a> and
+        <a href="https://webdata.cccco.edu/ded/cb/cb09.pdf">CB09 Student Accountability Model (SAM) Priority Code</a> (shown for reference) and
         <a href="https://webdata.cccco.edu/ded/2024/cb22.pdf">CB22 Noncredit Category</a>.
         Program and course records come from the Chancellor&rsquo;s Office Curriculum Inventory (COCI).</p>
     </details>
@@ -235,6 +283,10 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
       <p class="small" id="currency"></p>
     </details>
   </section>
+  <div id="reportBar" class="reportbar noprint" role="region" aria-label="Report" hidden>
+    <p id="reportCount" role="status" aria-live="polite"></p>
+    <div class="reportbar-btns"><button type="button" class="btn" id="viewReport">View and print report</button> <button type="button" class="btn secondary" id="clearReport">Clear</button></div>
+  </div>
 </main>
 
 <footer class="foot">
@@ -273,10 +325,11 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
     Y: 'Credit course'
   };
   var CB22_ELIGIBLE = { A: 1, C: 1, I: 1, J: 1 };
-  var SAM_ELIGIBLE = { A: 1, B: 1, C: 1 };
 
   function chk(id, label, state, text) { return { id: id, label: label, state: state, text: text }; }
-  var CAVEAT = 'Eligible only if the course is part of the student\u2019s approved education plan and/or meets the student\u2019s career goals or E&T educational objectives. If you have any concerns, check with the Foundation for California Community Colleges.';
+  var CAVEAT = 'Counts when the course is designed to help the student achieve their career goals or educational objectives. Check the student\u2019s education plan and/or the goals they specified when enrolling in Fresh Success. If you have any concerns, check with the FCCC.';
+  // Shown on courses that are Not eligible by code (but not on Inactive or Draft courses, which a college cannot be offering).
+  var NOT_ELIGIBLE_REMINDER = 'Not eligible according to the COCI codes on file for this course. However, a course can still be permissible if it is required, a prerequisite, recommended, or an elective in a declared CTE major\u2019s education plan. Check the student\u2019s plan/goals and confirm with the FCCC if you think the course could be eligible.';
   var CB21_LEVEL = { A: 'one level below transfer', B: 'two levels below transfer', C: 'three levels below transfer', D: 'four levels below transfer',
     E: 'five levels below transfer', F: 'six levels below transfer', G: 'seven levels below transfer', H: 'eight levels below transfer' };
   // Fresh Success Handbook, Part IV, pp. 21-22: TOP codes 4930 and 4931 (counseling/guidance, tutoring, basic skills, ESL, GED, ABE)
@@ -339,8 +392,8 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
   }
 
   function evalCourse(c) {
-    var checks = [], st = (c.status || '').trim(), sam = (c.sam || '').trim(), n22 = (c.cb22 || '').trim(),
-        cr = (c.credit || '').trim(), star = hasStar(c.top), t;
+    var checks = [], st = (c.status || '').trim(), n22 = (c.cb22 || '').trim(),
+        cr = (c.credit || '').trim(), t;
 
     // 1. Status: only Inactive and Draft are ineligible
     if (st === 'Inactive') t = chk('status', 'Course status', 'fail', 'Status is Inactive. Courses with a status of Inactive or Draft are not eligible.');
@@ -350,10 +403,10 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
     // A passing status is not shown to the user (it is almost always Active). Only Inactive, Draft or a missing status is reported.
     if (t.state !== 'pass') checks.push(t);
 
-    // Handbook-permissible TOP codes (4930, 4931, 4932): the CTE, SAM and noncredit-category checks do not apply
+    // Handbook-permissible TOP codes (4930, 4931, 4932): the CTE and noncredit-category checks do not apply
     if (permissibleTop(c.top)) {
       checks.push(chk('top', 'Counseling, basic skills or work experience', 'pass',
-        'Its TOP code (' + c.top + ') is 4930, 4931 or 4932. The Fresh Success Handbook (Part IV, pp. 21\u201322) names these TOP codes as permissible for career-oriented counseling and guidance, tutoring and learning assistance, basic skills (including ESL, GED and Adult Basic Education) and general work experience. The CTE asterisk, SAM and noncredit category checks do not apply to these courses.'));
+        'Its TOP code (' + c.top + ') is 4930, 4931 or 4932. The Fresh Success Handbook (Part IV, pp. 21\u201322) names these TOP codes as permissible for career-oriented counseling and guidance, tutoring and learning assistance, basic skills (including ESL, GED and Adult Basic Education) and general work experience. The CTE asterisk and noncredit category checks do not apply to these courses.'));
       checks.push(chk('handbook', 'Handbook caveat', 'note', CAVEAT));
       var vp = verdictOf(checks);
       if (vp === 'yes') vp = 'caveat';
@@ -363,22 +416,9 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
     // 2. TOP code asterisk
     checks.push(topCheck(c.top, 'course'));
 
-    // 3. SAM priority code
-    if (SAM_ELIGIBLE[sam]) {
-      checks.push(chk('sam', 'Occupational priority (SAM)', 'pass', 'SAM priority code ' + sam + ': ' + SAM[sam] + '. Codes A, B, C and D are occupational; E is not.'));
-    } else if (sam === 'D') {
-      if (star) {
-        checks.push(chk('sam', 'Occupational priority (SAM)', 'warn',
-          'CAUTION – SAM priority code D: Possibly Occupational. A course coded D may or may not be eligible. Because its TOP code has an asterisk (*), it is likely eligible.'));
-      } else {
-        checks.push(chk('sam', 'Occupational priority (SAM)', 'warn',
-          'CAUTION – SAM priority code D: Possibly Occupational. A course coded D may or may not be eligible, and this course’s TOP code has no asterisk (*).'));
-      }
-    } else if (sam === 'E') {
-      checks.push(chk('sam', 'Occupational priority (SAM)', 'fail', 'SAM priority code E: Non-occupational. Code E courses are not eligible.'));
-    } else {
-      checks.push(chk('sam', 'Occupational priority (SAM)', 'unknown', sam ? 'SAM priority code "' + sam + '" is not a code this tool recognizes.' : 'No SAM priority code is listed for this course.'));
-    }
+    // 3. SAM priority code (CB09) is NOT used to decide eligibility. A course with an asterisk in its TOP code is eligible
+    //    whatever its SAM code (A to E), and the Fresh Success Handbook does not mention SAM codes. The code is still shown
+    //    in the record details for reference.
 
     // 4. Credit vs. noncredit category
     if (cr === 'N') {
@@ -415,14 +455,16 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
       if (cr === 'C') why.push('it is a credit course that is not degree-applicable (CB04 = C)');
       if (why.length) {
         checks.push(chk('basic', 'Basic skills review', 'warn',
-          'CAUTION \u2013 This course does not meet the CTE rules above, but ' + why.join('; ') + '. The Fresh Success Handbook (Part IV, pp. 21\u201322) lists pre-collegiate basic skills courses and non-degree-applicable credit courses as permissible when they meet the student\u2019s career goals or E&T educational objectives. ' + CAVEAT));
+          'CAUTION \u2013 This course does not meet the CTE rules above, but ' + why.join('; ') + '. The Fresh Success Handbook (Part IV, pp. 21\u201322) lists pre-collegiate basic skills courses and non-degree-applicable credit courses as permissible. ' + CAVEAT));
         v = 'caution';
       }
     }
-    return { verdict: v, verdictText: VERDICT_TEXT[v], checks: checks };
+    var out = { verdict: v, verdictText: VERDICT_TEXT[v], checks: checks };
+    if (v === 'no' && t.state !== 'fail') out.reminder = NOT_ELIGIBLE_REMINDER;
+    return out;
   }
 
-  var api = { evalProgram: evalProgram, evalCourse: evalCourse, VERDICT_TEXT: VERDICT_TEXT, SAM: SAM, CB22: CB22 };
+  var api = { evalProgram: evalProgram, evalCourse: evalCourse, VERDICT_TEXT: VERDICT_TEXT, SAM: SAM, CB22: CB22, CAVEAT: CAVEAT };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FSE = api;
 })(this);
 
@@ -583,8 +625,9 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var state = { colleges: [], meta: null, college: null, data: null, kind: 'programs', index: {}, results: [], shown: 0, q: '' };
-  var PAGE = 10, MAX = 60;
+  var state = { colleges: [], meta: null, college: null, data: null, kind: 'programs', index: {}, results: [], inact: [], shown: 0, q: '',
+    selected: {}, order: [] };
+  var PAGE = 10, MAX = 60, INACT_MAX = 30;
   var ICON = { pass: '✓', fail: '✕', warn: '!', unknown: '?', na: '–', note: 'i' };
   var STATE_WORD = { pass: 'Passes', fail: 'Does not pass', warn: 'Caution', unknown: 'Cannot determine', na: 'Not applicable', note: 'Note' };
 
@@ -592,6 +635,12 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
   function fmtDate(iso) {
     var p = iso.split('-'); var m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     return m[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
+  }
+  /* Date and time stamp for the report, in the user's own time zone, for example "November 17, 2026 at 2:30 PM PST". */
+  function fmtStamp(d) {
+    try {
+      return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
+    } catch (e) { return d.toString(); }
   }
   function showError(msg) { var e = $('loadError'); e.hidden = false; e.innerHTML = msg; }
   function getJSON(url) {
@@ -625,36 +674,50 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
   }
   function changeCollege() {
     state.college = null; state.data = null; $('chosen').hidden = true; $('pickWrap').hidden = false;
-    $('step2').hidden = true; clearResults(); renderColleges(); var f = $('collegeList').querySelector('button'); if (f) f.focus();
+    $('step2').hidden = true; clearResults(); clearReport();   // a report is for one college
+    renderColleges(); var f = $('collegeList').querySelector('button'); if (f) f.focus();
   }
 
   /* ---------- search ---------- */
   function rowsOf(kind) {
     var t = state.data[kind], f = t.f;
-    return t.r.map(function (a) { var o = {}; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; return o; });
+    return t.r.map(function (a, n) { var o = { _i: n }; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; return o; });
   }
+  /* Inactive and Draft records are never eligible and are almost never what a college is offering,
+   * so they are kept in a separate index and listed only when the user asks for them. */
+  function isInactive(r) { var s = String(r.status || '').trim(); return s === 'Inactive' || s === 'Draft'; }
   function ensureIndex(kind) {
     if (state.index[kind]) return state.index[kind];
-    var recs = rowsOf(kind);
-    state.index[kind] = FSSearch.buildIndex(recs, function (r) { return r.title; },
-      kind === 'courses' ? function (r) { return r.dept + ' ' + r.deptNo; } : null,
-      function (r) { return String(r.top || '').replace(/^[0-9.]+\*?\s*/, ''); });
+    var act = [], inact = [];
+    rowsOf(kind).forEach(function (r) { (isInactive(r) ? inact : act).push(r); });
+    var mk = function (recs) {
+      return FSSearch.buildIndex(recs, function (r) { return r.title; },
+        kind === 'courses' ? function (r) { return r.dept + ' ' + r.deptNo; } : null,
+        function (r) { return String(r.top || '').replace(/^[0-9.]+\*?\s*/, ''); });
+    };
+    state.index[kind] = { act: mk(act), inact: mk(inact) };
     return state.index[kind];
   }
-  function clearResults() { $('results').hidden = true; $('cards').innerHTML = ''; $('more').hidden = true; state.results = []; }
+  function clearResults() {
+    $('results').hidden = true; $('cards').innerHTML = ''; $('more').hidden = true; state.results = []; state.inact = [];
+    $('inactiveBox').hidden = true; $('inactiveCards').innerHTML = ''; $('inactiveWrap').hidden = true;
+  }
 
   function runSearch() {
     var q = $('q').value.trim(); state.q = q;
     if (!state.data) return;
     if (!q) { clearResults(); return; }
-    var kind = state.kind;
-    state.results = FSSearch.search(ensureIndex(kind), q, MAX);
+    var kind = state.kind, ix = ensureIndex(kind);
+    state.results = FSSearch.search(ix.act, q, MAX);
+    // only inactive records that are a real match (not a weak one) are offered
+    state.inact = FSSearch.search(ix.inact, q, INACT_MAX).filter(function (x) { return x.score >= 0.55; });
     state.shown = 0; $('cards').innerHTML = '';
     $('results').hidden = false;
     var noun = kind === 'courses' ? 'course' : 'program';
     var n = state.results.length;
+    renderInactiveBox(noun);
     if (!n) {
-      $('resSummary').textContent = 'No ' + noun + 's at ' + state.college.name + ' matched “' + q + '”.';
+      $('resSummary').textContent = 'No active ' + noun + 's at ' + state.college.name + ' matched “' + q + '”.';
       $('weak').hidden = false;
       $('weak').innerHTML = 'Try fewer or different words, a common abbreviation, or part of the name. The tool allows small typos but cannot guess a completely different name.';
       $('more').hidden = true; return;
@@ -663,46 +726,161 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
     var weak = best < 0.55;
     $('weak').hidden = !weak;
     if (weak) $('weak').innerHTML = '<strong>No close match found.</strong> Nothing at ' + esc(state.college.name) + ' closely matches “' + esc(q) + '”. The nearest records are listed below. Check the title and details carefully before relying on a result, or try different words.';
-    $('resSummary').textContent = 'Showing the closest ' + noun + ' matches at ' + state.college.name + ' for “' + q + '”. Data current as of ' + fmtDate(state.meta.asOf) + '.';
+    $('resSummary').textContent = 'Showing the closest ' + noun + ' matches at ' + state.college.name + ' for “' + q + '”. Inactive and draft ' + noun + 's are not listed. Data current as of ' + fmtDate(state.meta.asOf) + '.';
     showMore();
   }
   function showMore() {
-    var kind = state.kind, end = Math.min(state.shown + PAGE, state.results.length), frag = document.createDocumentFragment();
-    for (var i = state.shown; i < end; i++) frag.appendChild(card(state.results[i], i));
+    var end = Math.min(state.shown + PAGE, state.results.length), frag = document.createDocumentFragment();
+    for (var i = state.shown; i < end; i++) frag.appendChild(card(state.results[i], i < 3));
     $('cards').appendChild(frag); state.shown = end;
     $('more').hidden = state.shown >= state.results.length;
   }
 
-  function card(res, i) {
-    var r = res.rec, kind = state.kind, ev = kind === 'courses' ? FSE.evalCourse(r) : FSE.evalProgram(r);
-    var d = document.createElement('details'); d.className = 'res'; if (i < 3) d.open = true;
-    var strength = res.score >= 0.8 ? '' : (res.score >= 0.55 ? '<span class="tag">Possible match</span>' : '<span class="tag weak">Weak match</span>');
-    var sub, meta;
-    if (kind === 'courses') {
-      var code = [r.dept, r.deptNo].filter(Boolean).join(' ');
-      sub = code || '';
-      meta = ['Course ID: ' + r.courseId, 'Control Number: ' + r.control, 'Credit status: ' + creditWord(r.credit), 'Status: ' + (r.status || 'not listed'), 'TOP code: ' + (r.top || 'not listed')];
+  /* ---------- inactive and draft matches (shown only on request) ---------- */
+  function renderInactiveBox(noun) {
+    var n = state.inact.length, box = $('inactiveBox'), btn = $('inactiveBtn');
+    $('inactiveCards').innerHTML = ''; $('inactiveWrap').hidden = true;
+    btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Show inactive and draft matches';
+    if (!n) { box.hidden = true; return; }
+    box.hidden = false;
+    var activeClose = state.results.length && state.results[0].score >= 0.8;
+    var lead = (!activeClose && state.inact[0].score >= 0.8)
+      ? '<strong>An inactive or draft ' + noun + ' closely matches your search.</strong> '
+      : '<strong>Can’t find it?</strong> ';
+    $('inactiveMsg').innerHTML = lead + n + ' inactive or draft ' + noun + (n === 1 ? '' : 's') + ' also match' + (n === 1 ? 'es' : '') +
+      ' your search. Inactive and draft ' + noun + 's are not eligible, and a college is unlikely to be offering them.';
+  }
+  function toggleInactive() {
+    var wrap = $('inactiveWrap'), btn = $('inactiveBtn');
+    if (wrap.hidden) {
+      var frag = document.createDocumentFragment();
+      state.inact.forEach(function (res) { frag.appendChild(card(res, false)); });
+      $('inactiveCards').innerHTML = ''; $('inactiveCards').appendChild(frag);
+      wrap.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Hide inactive and draft matches';
+      $('inactiveH').focus();
     } else {
-      sub = [r.award, r.subAward].filter(Boolean).join(' – ');
-      meta = ['Control Number: ' + r.control, 'Goal: ' + (r.goal.replace(/^\s*-\s*$/, '') || 'not listed'), 'Status: ' + (r.status || 'not listed'), 'TOP code: ' + (r.top || 'not listed')];
+      wrap.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Show inactive and draft matches';
     }
-    var html = '<summary><div class="rt">' + strength + '<strong>' + esc(r.title || '(no title listed)') + '</strong>' +
-      (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</div>' +
-      '<span class="badge ' + ev.verdict + '">' + esc(ev.verdictText) + '</span></summary><div class="body"><ul class="checks">';
+  }
+
+  /* ---------- result card ---------- */
+  function evaluate(kind, r) { return kind === 'courses' ? FSE.evalCourse(r) : FSE.evalProgram(r); }
+  function keyOf(kind, r) { return kind + ':' + r._i; }
+  function subOf(kind, r) {
+    return kind === 'courses' ? [r.dept, r.deptNo].filter(Boolean).join(' ') : [r.award, r.subAward].filter(Boolean).join(' – ');
+  }
+  function metaOf(kind, r) {
+    if (kind === 'courses') {
+      return [['Course ID', r.courseId], ['Control Number', r.control], ['Credit status', creditWord(r.credit)], ['Status', r.status || 'not listed'], ['TOP code', r.top || 'not listed'], ['SAM code', samWord(r.sam)]];
+    }
+    return [['Control Number', r.control], ['Goal', String(r.goal || '').replace(/^\s*-\s*$/, '') || 'not listed'], ['Status', r.status || 'not listed'], ['TOP code', r.top || 'not listed']];
+  }
+  function checksHtml(ev) {
+    var html = '<ul class="checks">';
     ev.checks.forEach(function (c) {
       html += '<li class="st-' + c.state + '"><span class="ic" aria-hidden="true">' + ICON[c.state] + '</span><div><span class="nm">' + esc(c.label) + (c.state === 'note' ? '' : ': ' + STATE_WORD[c.state]) + '</span><span class="tx">' + esc(c.text) + '</span></div></li>';
     });
-    html += '</ul><p class="planline"><strong>Check the education plan.</strong> This result is based on codes only. Confirm that the student&rsquo;s approved education plan is for an eligible program and that this ' + (kind === 'courses' ? 'course is in the plan' : 'is the program in the plan') + '.</p><p class="meta">' + meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</p></div>';
-    d.innerHTML = html; return d;
+    return html + '</ul>' + (ev.reminder ? '<p class="planline">' + esc(ev.reminder) + '</p>' : '');
   }
+  function card(res, open) {
+    var r = res.rec, kind = state.kind, ev = evaluate(kind, r), key = keyOf(kind, r), picked = !!state.selected[key];
+    var d = document.createElement('details'); d.className = 'res' + (picked ? ' picked' : ''); if (open) d.open = true;
+    var strength = res.score >= 0.8 ? '' : (res.score >= 0.55 ? '<span class="tag">Possible match</span>' : '<span class="tag weak">Weak match</span>');
+    var st = isInactive(r) ? '<span class="tag weak">' + esc(String(r.status).trim()) + '</span>' : '';
+    var sub = subOf(kind, r), id = 'pk-' + key.replace(':', '-');
+    d.innerHTML = '<summary><div class="rt">' + strength + st + '<span class="tag inrep">In report</span><strong>' + esc(r.title || '(no title listed)') + '</strong>' +
+      (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</div>' +
+      '<span class="badge ' + ev.verdict + '">' + esc(ev.verdictText) + '</span></summary><div class="body">' + checksHtml(ev) +
+      '<p class="pick noprint"><input type="checkbox" class="pickbox" id="' + id + '" data-key="' + key + '"' + (picked ? ' checked' : '') + '><label for="' + id + '">Add to report<span class="sr">: ' + esc(r.title || '') + (sub ? ', ' + esc(sub) : '') + '</span></label></p>' +
+      '<p class="meta">' + metaOf(kind, r).map(function (m) { return '<span>' + esc(m[0] + ': ' + m[1]) + '</span>'; }).join('') + '</p></div>';
+    d._rec = r; d._kind = kind;
+    return d;
+  }
+  function samWord(x) { x = String(x || '').trim(); return x ? x + (FSE.SAM[x] ? ' (' + FSE.SAM[x] + ')' : '') : 'not listed'; }
   function creditWord(c) { return c === 'N' ? 'Noncredit' : (c === 'D' ? 'Credit, degree-applicable' : (c === 'C' ? 'Credit, not degree-applicable' : (c || 'not listed'))); }
+
+  /* ---------- report: only the records the user selected ---------- */
+  function onPick(e) {
+    var box = e.target; if (!box.classList || !box.classList.contains('pickbox')) return;
+    var d = box.closest('details.res'), key = box.getAttribute('data-key');
+    if (box.checked) { if (!state.selected[key]) { state.selected[key] = { kind: d._kind, rec: d._rec }; state.order.push(key); } }
+    else { delete state.selected[key]; state.order = state.order.filter(function (k) { return k !== key; }); }
+    syncPicked(key, box.checked); updateBar();
+  }
+  function syncPicked(key, on) {
+    Array.prototype.forEach.call(document.querySelectorAll('.pickbox[data-key="' + key + '"]'), function (b) {
+      b.checked = on; b.closest('details.res').classList.toggle('picked', on);
+    });
+  }
+  function updateBar() {
+    var n = state.order.length;
+    $('reportBar').hidden = !n;
+    $('reportCount').textContent = n ? (n + (n === 1 ? ' record' : ' records') + ' selected for your report') : '';
+  }
+  function clearReport() {
+    state.order.slice().forEach(function (k) { syncPicked(k, false); });
+    state.selected = {}; state.order = []; updateBar();
+  }
+  function detailRows(kind, r) {
+    var rows = [];
+    if (kind === 'courses') {
+      rows.push(['Course number', [r.dept, r.deptNo].filter(Boolean).join(' ') || 'not listed'], ['Course ID', r.courseId], ['Control Number', r.control],
+        ['Status', r.status || 'not listed'], ['Credit status', creditWord(r.credit)], ['TOP code', r.top || 'not listed'],
+        ['SAM priority code', samWord(r.sam) + ' (for reference; not used to decide eligibility)']);
+      if (r.credit === 'N') rows.push(['Noncredit category', r.cb22 ? r.cb22 + (FSE.CB22[r.cb22] ? ' (' + FSE.CB22[r.cb22] + ')' : '') : 'not listed']);
+    } else {
+      rows.push(['Award', [r.award, r.subAward].filter(Boolean).join(' – ') || 'not listed'], ['Control Number', r.control],
+        ['Goal', String(r.goal || '').replace(/^\s*-\s*$/, '') || 'not listed'], ['Status', r.status || 'not listed'], ['TOP code', r.top || 'not listed']);
+    }
+    return rows;
+  }
+  function buildReport() {
+    var dt = fmtDate(state.meta.asOf), n = state.order.length;
+    var html = '<header class="rpt-head"><p class="rpt-eyebrow">Fresh Success Eligibility Lookup</p><h2 id="rvh" tabindex="-1">Eligibility report</h2>' +
+      '<dl class="rpt-facts"><div><dt>College</dt><dd>' + esc(state.college.name) + '</dd></div>' +
+      '<div><dt>Report created</dt><dd id="rptStamp">' + esc(fmtStamp(new Date())) + '</dd></div>' +
+      '<div><dt>Data current as of</dt><dd>' + esc(dt) + ' (Chancellor’s Office COCI program and course exports)</dd></div>' +
+      '<div><dt>Records in this report</dt><dd>' + n + '</dd></div></dl></header>';
+    state.order.forEach(function (key, i) {
+      var it = state.selected[key], r = it.rec, ev = evaluate(it.kind, r), sub = subOf(it.kind, r);
+      html += '<article class="rpt-item"><h3>' + (i + 1) + '. ' + (it.kind === 'courses' ? 'Course' : 'Program') + ': ' + esc(r.title || '(no title listed)') + (it.kind === 'courses' && sub ? ' (' + esc(sub) + ')' : '') + '</h3>' +
+        '<p class="rpt-result"><span class="rpt-lbl">Result:</span> <span class="badge ' + ev.verdict + '">' + esc(ev.verdictText) + '</span>' +
+        ' <button type="button" class="link noprint rpt-remove" data-key="' + key + '">Remove<span class="sr"> ' + esc(r.title || '') + ' from the report</span></button></p>' +
+        '<h4>Why</h4>' + checksHtml(ev) + '<h4>Record details</h4><dl class="rpt-details">' +
+        detailRows(it.kind, r).map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl></article>';
+    });
+    html += '<footer class="rpt-foot"><p>This report shows what the COCI system codes say about each record as of the data date above. The tool checks COCI system codes only. ' +
+      'It cannot see a student’s education plan, educational objectives, or career goals. Best practice: refer to the student’s education plan, or if they do not have an education plan on file, ' +
+      'refer to the educational objectives and career goals the student specified when enrolling in Fresh Success. If you have any concerns, check with the Foundation for California Community Colleges (FCCC).</p>' +
+      '<p class="rpt-sign"><span>Prepared by: <span class="rule"></span></span></p>' +
+      '<p class="rpt-sign"><span>Notes: <span class="rule long"></span></span></p></footer>';
+    $('reportBody').innerHTML = html;
+  }
+  function viewReport() {
+    if (!state.order.length) return;
+    buildReport(); document.body.classList.add('report-mode'); $('reportView').hidden = false;
+    window.scrollTo(0, 0); $('rvh').focus();
+  }
+  function backToLookup() {
+    document.body.classList.remove('report-mode'); $('reportView').hidden = true; $('reportBody').innerHTML = '';
+    if (state.order.length) $('viewReport').focus(); else $('q').focus();
+  }
+  function printReport() {
+    var s = $('rptStamp'); if (s) s.textContent = fmtStamp(new Date());   // stamp the moment it is printed
+    window.print();
+  }
+  function onRemove(e) {
+    var b = e.target.closest ? e.target.closest('.rpt-remove') : null; if (!b) return;
+    var key = b.getAttribute('data-key');
+    delete state.selected[key]; state.order = state.order.filter(function (k) { return k !== key; });
+    syncPicked(key, false); updateBar();
+    if (state.order.length) { buildReport(); $('rvh').focus(); } else backToLookup();
+  }
 
   /* ---------- wiring ---------- */
   function setKind() {
     state.kind = document.querySelector('input[name=kind]:checked').value;
-    var c = state.kind === 'courses';
-    $('qLabel').textContent = c ? 'Course name' : 'Program name';
-    $('handbookNote').hidden = !c;
+    $('qLabel').textContent = state.kind === 'courses' ? 'Course name' : 'Program name';
     $('q').value = ''; clearResults();
   }
   function init() {
@@ -721,6 +899,13 @@ tbody th{background:var(--ivory);font-family:Montserrat,sans-serif;font-size:.85
     $('searchForm').addEventListener('submit', function (e) { e.preventDefault(); runSearch(); });
     var t; $('q').addEventListener('input', function () { clearTimeout(t); t = setTimeout(runSearch, 300); });
     $('more').addEventListener('click', showMore);
+    $('inactiveBtn').addEventListener('click', toggleInactive);
+    $('results').addEventListener('change', onPick);
+    $('viewReport').addEventListener('click', viewReport);
+    $('clearReport').addEventListener('click', clearReport);
+    $('backToLookup').addEventListener('click', backToLookup);
+    $('printReport').addEventListener('click', printReport);
+    $('reportBody').addEventListener('click', onRemove);
   }
   init();
 })();
